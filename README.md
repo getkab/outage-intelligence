@@ -1,8 +1,36 @@
 # Outage Intelligence
 
-A public, read only board that shows what technology vendors report about their own services: outages, degraded service, scheduled maintenance and the CISA Known Exploited Vulnerabilities catalog, all in one place. It was built for managed service providers and is shared as open source by [The KAB Group](https://www.getkab.com). See it running at [outages.getkab.com](https://outages.getkab.com).
+**Is it us, or is it the vendor?** One live board that answers that for 75+ cloud, security, telecom and MSP vendors, read straight from each vendor's own official status page. Free, open source, and yours to host.
 
-Everything shown comes from each vendor's own official status page or feed. The board never tests services itself and never adds its own judgment about severity or cause.
+[![Live demo](https://img.shields.io/badge/live%20demo-outages.getkab.com-2D7CC1)](https://outages.getkab.com)
+[![License: MIT](https://img.shields.io/badge/license-MIT-29ABE2)](LICENSE)
+![Next.js](https://img.shields.io/badge/Next.js-16-1A5FA8)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres-1A5FA8)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/overview-dark.png">
+  <img alt="Outage Intelligence overview: every vendor's live status grouped by category, with the incidents that need attention on the right" src="docs/overview-light.png">
+</picture>
+
+When a client calls to say "email is down", the first question is whether the problem is theirs, yours, or Microsoft's. Checking 30 status pages one at a time is slow. Outage Intelligence watches them all for you and puts every vendor your clients rely on in one place.
+
+## Features
+
+1. **Every vendor at a glance.** AWS, Azure, Google Workspace, Cloudflare, ConnectWise, Kaseya, NinjaOne, SentinelOne, Huntress, Twilio, Zoom and more, grouped by category and colored by state. Add or remove vendors to match your own stack.
+2. **Needs attention list.** Open incidents ranked by impact, with the vendor's own wording, how long they have been open, and a link to the source.
+3. **Find a vendor instantly.** Search as you type, press `/` from anywhere, filter to problems only or to your own stack.
+4. **My Technology Stack.** Star the vendors you depend on. Saved in the browser, no account needed, and shareable as a link.
+5. **Wall display.** A dark, full screen view built for the NOC or service desk TV, with an optional tone on a new major outage.
+6. **Scheduled maintenance.** Upcoming and in progress windows from every vendor, grouped by day.
+7. **Exploited vulnerabilities.** The CISA Known Exploited Vulnerabilities catalog, refreshed daily and matched to the vendors on your board.
+8. **Honest by design.** Official sources only. A vendor with no public feed is shown as such and never counted as healthy, and a feed that stops answering is flagged as stale instead of silently showing green.
+9. **Your brand.** Name, address, organization and legal links are settings, so the board can sit on your own domain for your team or your clients.
+
+<img alt="Wall display mode for a NOC or service desk screen" src="docs/wall-display.png">
+
+## Why it exists
+
+The KAB Group, a managed IT and cybersecurity provider, built this for its own service desk and runs it at [outages.getkab.com](https://outages.getkab.com). It is shared so other MSPs and internal IT teams can run their own. If it saves you a few frantic minutes during the next big outage, a star on this repository helps others find it.
 
 ## What you need
 
