@@ -1,0 +1,32 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      # The production build runs on Vercel, which reads live data while building pages, so it is not repeated here.
+
+  collector:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      # The collector is self contained Deno code; the website's package.json must not be read for it.
+      - run: deno check --no-lock index.ts
+        working-directory: supabase/functions/collect
+        env:
+          DENO_NO_PACKAGE_JSON: "1"
